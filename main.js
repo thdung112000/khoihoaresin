@@ -127,3 +127,13 @@ for (const section of pearlSections) {
 
   section.append(layer);
 }
+
+// Keep product links steady when a visitor returns to the picker mid-scroll.
+const productNav = document.querySelector('.sales-product-nav');
+function stopSectionScroll() {
+  window.scrollTo({ top: window.scrollY, behavior: 'instant' });
+}
+
+productNav?.addEventListener('pointerenter', stopSectionScroll);
+productNav?.addEventListener('pointerdown', stopSectionScroll);
+productNav?.addEventListener('focusin', stopSectionScroll);

@@ -31,7 +31,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: var(--header-height, 69px); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height, 69px); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.65 var(--body); }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -1010,6 +1010,7 @@ section[id], details[id] { scroll-margin-top: 16px; }
 @keyframes fill-scroll-progress { from { scale: 0 1; } }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
 
