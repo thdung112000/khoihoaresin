@@ -128,12 +128,17 @@ for (const section of pearlSections) {
   section.append(layer);
 }
 
-// Keep product links steady when a visitor returns to the picker mid-scroll.
-const productNav = document.querySelector('.sales-product-nav');
-function stopSectionScroll() {
-  window.scrollTo({ top: window.scrollY, behavior: 'instant' });
-}
+// Animate link navigation without animating incidental scrolling.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-productNav?.addEventListener('pointerenter', stopSectionScroll);
-productNav?.addEventListener('pointerdown', stopSectionScroll);
-productNav?.addEventListener('focusin', stopSectionScroll);
+  const hash = link.getAttribute('href');
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+
+  event.preventDefault();
+  if (location.hash !== hash) history.pushState(null, '', hash);
+  target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+});
