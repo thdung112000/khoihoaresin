@@ -1,0 +1,95 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("./assets/playfair-display-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TAN Twinkle";
+  src: url("./assets/tan-twinkle.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --type-heading: 52px;
+  --type-subtitle: 24px;
+  --type-body: 16px;
+  --type-action: 15px;
+}
+
+/* Normalize type across the page and its interactive components. */
+body,
+body * {
+  font-size: inherit !important;
+}
+
+body {
+  font-size: var(--type-body) !important;
+  line-height: 1.65;
+}
+
+body :is(h1:not(#hero-title), h2, h3, h4, h5, h6, .perk-title, .brand > span) {
+  font-family: var(--headline);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+body :is(h1:not(#hero-title), h2) {
+  font-size: var(--type-heading) !important;
+  max-width: none;
+}
+
+body :is(h3, h4, h5, h6, .perk-title, .brand > span, .offer-list dt strong) {
+  font-size: var(--type-subtitle) !important;
+}
+
+body :is(.button, .text-link, button:not(.lamp-detail-trigger, .flower-card), .review-play, .site-nav a, summary) {
+  font-size: var(--type-action) !important;
+}
+
+body :is(.eyebrow, .review-counter) {
+  letter-spacing: .08em;
+}
+
+body main p {
+  line-height: 1.65;
+}
+
+body :is(.hero-brand h1, .brand > span) {
+  font-family: "TAN Twinkle", var(--headline);
+  font-weight: 400;
+}
+
+body .hero-brand h1 {
+  line-height: 1.1;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --type-heading: 34px;
+    --type-subtitle: 22px;
+  }
+
+  body .brand > span {
+    font-size: var(--type-body) !important;
+  }
+}
+
+body .included-perks .collection-subheading h3 { font-size: clamp(36px, 4.6vw, 58px) !important; line-height: 1.2; }
+body .included-perks .perk-title { font-size: 24px !important; line-height: 1.3; }
+body .included-perks .perk-copy p { font-size: 16px !important; }
+body .included-perks :is(.perks-eyebrow, .perks-note) { font-size: 14px !important; }
+body .included-perks .perk-visual figcaption { font-size: 12px !important; }
+@media(max-width:660px) {
+  body .included-perks .perk-title { font-size: 22px !important; }
+  body .included-perks .perks-eyebrow { font-size: 12px !important; letter-spacing: .1em; }
+}
+
+body .included-perks .story-copy h4 { font-size: clamp(30px, 3.1vw, 42px) !important; line-height: 1.25; }
+body .included-perks .story-kicker { font-size: 12px !important; }
+body .included-perks .story-copy p { font-size: 16px !important; }
+body .included-perks .story-inset figcaption { font-size: 12px !important; }

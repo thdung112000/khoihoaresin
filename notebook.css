@@ -160,6 +160,8 @@
   background: #6b7595;
   border-color: #a9b5cf;
 }
+/* In the split customer guide, keep the book inside its grid column. */
+.customer-guide .notebook-book { rotate: none; }
 .notebook-figure::before,
 .notebook-notes::before {
   border-color: #a9b8d455;
